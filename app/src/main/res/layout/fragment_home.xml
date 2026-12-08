@@ -3,22 +3,40 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bg_canvas">
+    android:background="@color/bg_canvas"
+    android:fitsSystemWindows="true">
 
     <TextView
         android:id="@+id/tv_home_title"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="20dp"
-        android:layout_marginTop="24dp"
-        android:layout_marginEnd="20dp"
+        android:layout_marginTop="20dp"
+        android:layout_marginEnd="8dp"
         android:text="Home / Gap Tracker"
         android:textColor="@color/text_primary"
         android:textSize="22sp"
         android:textStyle="bold"
-        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintEnd_toStartOf="@+id/btn_edit_profile_pillars"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_edit_profile_pillars"
+        style="@style/Widget.Material3.Button.TextButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="12dp"
+        android:minHeight="48dp"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp"
+        android:text="Editar perfil / Pilares"
+        android:textAllCaps="false"
+        android:textColor="@color/sage_dark"
+        android:textSize="12sp"
+        app:layout_constraintBottom_toBottomOf="@+id/tv_home_title"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/tv_home_title" />
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btn_decision_filter"
@@ -32,7 +50,7 @@
         android:text="Filtro de Decisiones"
         android:textAllCaps="false"
         android:textColor="@color/white"
-        app:backgroundTint="@color/sage_primary"
+        app:backgroundTint="@color/sage_dark"
         app:cornerRadius="24dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"

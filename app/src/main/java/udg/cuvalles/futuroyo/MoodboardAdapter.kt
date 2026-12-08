@@ -7,13 +7,15 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 
 class MoodboardAdapter(
-    private val items: MutableList<MoodboardItem>
+    private val items: MutableList<MoodboardItem>,
+    private val onDeleteClick: (MoodboardItem) -> Unit
 ) : RecyclerView.Adapter<MoodboardAdapter.MoodboardViewHolder>() {
 
     class MoodboardViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         val tvPillar: TextView = itemView.findViewById(R.id.tv_moodboard_pillar)
         val tvTitle: TextView = itemView.findViewById(R.id.tv_moodboard_card_title)
         val tvDescription: TextView = itemView.findViewById(R.id.tv_moodboard_card_desc)
+        val btnDelete: TextView = itemView.findViewById(R.id.btn_delete_moodboard_item)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): MoodboardViewHolder {
@@ -27,6 +29,9 @@ class MoodboardAdapter(
         holder.tvPillar.text = item.pillar
         holder.tvTitle.text = item.title
         holder.tvDescription.text = item.description
+        holder.btnDelete.setOnClickListener {
+            onDeleteClick(item)
+        }
     }
 
     override fun getItemCount(): Int = items.size

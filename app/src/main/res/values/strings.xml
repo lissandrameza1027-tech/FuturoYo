@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">FuturoYo</string>
+    <string name="delete_habit">Eliminar hábito</string>
 </resources>

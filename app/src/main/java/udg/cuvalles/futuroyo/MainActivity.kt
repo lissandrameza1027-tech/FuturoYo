@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.FragmentManager
 import com.google.android.material.bottomnavigation.BottomNavigationView
 
 class MainActivity : AppCompatActivity() {
@@ -43,8 +44,7 @@ class MainActivity : AppCompatActivity() {
             if (prefsManager.isOnboardingCompleted()) {
                 enterMainApp()
             } else {
-                setBottomNavVisible(false)
-                switchFragment(OnboardingIdentityFragment(), addToBackStack = false)
+                startOnboardingFlow()
             }
         }
     }
@@ -53,16 +53,22 @@ class MainActivity : AppCompatActivity() {
         bottomNav.visibility = if (visible) View.VISIBLE else View.GONE
     }
 
+    fun startOnboardingFlow() {
+        setBottomNavVisible(false)
+        switchFragment(OnboardingIdentityFragment(), addToBackStack = true)
+    }
+
     fun navigateToFragment(fragment: Fragment, addToBackStack: Boolean = true) {
         switchFragment(fragment, addToBackStack)
     }
 
     fun enterMainApp() {
         setBottomNavVisible(true)
-        bottomNav.selectedItemId = R.id.nav_home
+        supportFragmentManager.popBackStack(null, FragmentManager.POP_BACK_STACK_INCLUSIVE)
         supportFragmentManager.beginTransaction()
             .replace(R.id.fragment_container, HomeFragment())
             .commit()
+        bottomNav.menu.findItem(R.id.nav_home)?.isChecked = true
     }
 
     private fun switchFragment(fragment: Fragment, addToBackStack: Boolean) {
